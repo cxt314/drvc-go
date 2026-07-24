@@ -449,6 +449,13 @@ func (m *Repository) convertMileageLogToQBOInvoiceLineRaw(log models.MileageLog)
 			customer = v.Member.Name
 		}
 
+		// add memo field if QBOName != customer name
+		// this typically occurs for orgs which have multiple accounts depending on the purpose of the ride
+		memo := ""
+		if v.Member.QBOName != v.Member.Name {
+			memo = v.Member.QBOName
+		}
+
 		// skip the line if the customer is DRVC
 		if customer == "DRVC" {
 			continue
@@ -468,7 +475,7 @@ func (m *Repository) convertMileageLogToQBOInvoiceLineRaw(log models.MileageLog)
 				dueDate.Format(config.DateLayout),     // *DueDate - 15 days from InvoiceDate
 				"Net 15",                              // Terms
 				"",                                    // Location - blank
-				"",                                    // Memo - blank
+				memo,                                  // Memo - blank
 				"Mileage Fee",                         // Item(Product/Service)
 				log.Vehicle.Name,                      // ItemDescription - name of vehicle
 				"1",                                   // ItemQuantity
