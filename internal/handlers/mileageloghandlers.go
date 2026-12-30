@@ -282,7 +282,7 @@ func convertMileageLogToCSVRaw(log models.MileageLog) [][]string {
 		"Total Miles:", strconv.Itoa(log.Distance)}
 	csvSlice = append(csvSlice, infoRow)
 
-	headerRow := []string{"Date", "End mileage 3-digits", "Miles", "Destination", "Purpose", "Riders"}
+	headerRow := []string{"Date", "End mileage 3-digits", "Miles", "Destination", "Purpose", "Cost", "Riders"}
 	csvSlice = append(csvSlice, headerRow)
 
 	// reverse Trips to get trips from earliest to latest
@@ -296,6 +296,7 @@ func convertMileageLogToCSVRaw(log models.MileageLog) [][]string {
 			strconv.Itoa(int(t.Distance())),
 			t.Destination,
 			t.Purpose,
+			fmt.Sprintf("%.2f", t.Cost().Float64()),
 		}
 
 		// append riders to tripRow
