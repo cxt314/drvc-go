@@ -14,10 +14,16 @@ import (
 	"github.com/cxt314/drvc-go/internal/render"
 )
 
+// previousMonth returns the year and month before the one containing t
+func previousMonth(t time.Time) (int, time.Month) {
+	// use the first of the month so that short months don't overflow into the next one
+	prev := time.Date(t.Year(), t.Month()-1, 1, 0, 0, 0, 0, t.Location())
+	return prev.Year(), prev.Month()
+}
+
 // BillingIndex redirects to Billing Summary for the previous year/month
 func (m *Repository) BillingIndex(w http.ResponseWriter, r *http.Request) {
-	year := time.Now().Year()
-	month := time.Now().Month() - 1
+	year, month := previousMonth(time.Now())
 
 	http.Redirect(w, r, fmt.Sprintf("/billings/%04d/%02d", year, month), http.StatusSeeOther)
 }
