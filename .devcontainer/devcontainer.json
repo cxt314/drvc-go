@@ -41,7 +41,8 @@
 				"jinliming2.vscode-go-template",
 				"mtxr.sqltools",
 				"mtxr.sqltools-driver-pg",
-				"esbenp.prettier-vscode"
+				"esbenp.prettier-vscode",
+				"anthropic.claude-code"
 			],
 			"settings": {
 				"sqltools.connections": [
